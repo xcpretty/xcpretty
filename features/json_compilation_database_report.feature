@@ -4,7 +4,7 @@ Feature: Create a JSON compilation database
         Given I have a file to compile
         When I pipe to xcpretty with "--report json-compilation-database" and specify a custom path
         Then the JSON compilation database should contain an entry with a command
-        Then the JSON compilation database should contain an entry with a directory
+        Then the JSON compilation database should use "/Users/musalj/code/OSS/ObjectiveSugar/Example/Pods" as its working directory
         Then the JSON compilation database should contain an entry with a file
 
     Scenario: Showing file compilation with CCache

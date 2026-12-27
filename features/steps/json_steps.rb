@@ -33,6 +33,10 @@ Then(/^the JSON compilation database should contain an entry with a directory$/)
   json_db[0]['directory'].should start_with('/')
 end
 
+Then(/^the JSON compilation database should use "(.*?)" as its working directory$/) do |directory|
+  json_db[0]['directory'].should == directory
+end
+
 Then(/^the JSON compilation database should be complete$/) do
   entries = json_db.select { |entry| entry['command'] && entry['file'] && entry['directory'] }
   entries.length.should == JSON_DB_FIXTURE_COMMAND_COUNT
