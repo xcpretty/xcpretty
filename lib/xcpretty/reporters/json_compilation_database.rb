@@ -1,3 +1,5 @@
+require 'shellwords'
+
 module XCPretty
   class JSONCompilationDatabase < Reporter
 
@@ -27,10 +29,20 @@ module XCPretty
     def format_compile(file_name, file_path)
       @current_file = file_name
       @current_path = file_path
+      @current_directory = nil
+    end
+
+    def format_shell_command(command, arguments)
+      return unless command == 'cd'
+
+      paths = Shellwords.split(arguments)
+      @current_directory = paths.first if paths.length == 1 && paths.first.start_with?('/')
+    rescue ArgumentError
+      # A truncated or malformed command is not a working directory.
     end
 
     def format_compile_command(compiler_command, file_path)
-      directory = file_path.gsub("#{@current_path}", '').gsub(/\/$/, '')
+      directory = @current_directory || file_path.gsub("#{@current_path}", '').gsub(/\/$/, '')
       directory = '/' if directory.empty?
 
       cmd = compiler_command
